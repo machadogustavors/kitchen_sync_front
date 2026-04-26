@@ -1,40 +1,149 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🍴 Kitchen Sync - Frontend
 
-## Getting Started
+Frontend do sistema de gerenciamento de restaurantes Kitchen Sync, desenvolvido com Next.js, TypeScript e TailwindCSS.
 
-First, run the development server:
+## 🚀 Tecnologias Utilizadas
+
+- **Next.js 15** (Pages Router)
+- **TypeScript**
+- **NextAuth.js** - Autenticação
+- **React Query (TanStack Query)** - Gerenciamento de estado servidor
+- **React Hook Form + Zod** - Formulários e validação
+- **Axios** - Cliente HTTP
+- **TailwindCSS** - Estilização
+- **Lucide React** - Ícones
+- **Sonner** - Notificações
+
+## 📋 Pré-requisitos
+
+- Node.js 18+ ou 20+
+- Backend Kitchen Sync rodando em `http://localhost:3000`
+
+## 🔧 Instalação
+
+1. Clone o repositório
+2. Instale as dependências:
+
+```bash
+npm install
+```
+
+3. Configure as variáveis de ambiente:
+
+Edite o arquivo `.env.local` e configure:
+- `NEXT_PUBLIC_API_URL`: URL do backend (padrão: `http://localhost:3000`)
+- `NEXTAUTH_URL`: URL do frontend (padrão: `http://localhost:3001`)
+- `NEXTAUTH_SECRET`: Chave secreta para NextAuth (gere com `openssl rand -base64 32`)
+
+## 🏃‍♂️ Executando o Projeto
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O projeto estará disponível em: `http://localhost:3001`
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## 📁 Estrutura do Projeto
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```
+kitchen_sync_front/
+├── components/
+│   ├── layouts/
+│   │   └── DashboardLayout.tsx    # Layout principal com sidebar
+│   └── providers.tsx               # Providers (Session, Query, Toast)
+│
+├── lib/
+│   ├── api/                        # Cliente API e endpoints
+│   │   ├── client.ts               # Configuração Axios
+│   │   ├── auth.ts                 # Endpoints de autenticação
+│   │   ├── restaurants.ts          # Endpoints de restaurantes
+│   │   ├── orders.ts               # Endpoints de pedidos
+│   │   ├── menu.ts                 # Endpoints de cardápio
+│   │   ├── customers.ts            # Endpoints de clientes
+│   │   ├── inventory.ts            # Endpoints de estoque
+│   │   └── analytics.ts            # Endpoints de analytics
+│   │
+│   └── auth/
+│       └── can.ts                  # Hooks de permissões
+│
+├── src/
+│   ├── pages/
+│   │   ├── _app.tsx                # App principal
+│   │   ├── login.tsx               # Login
+│   │   ├── dashboard.tsx           # Dashboard principal
+│   │   ├── menu/
+│   │   │   └── index.tsx           # Gestão de cardápio
+│   │   ├── orders/
+│   │   │   └── index.tsx           # Gestão de pedidos
+│   │   └── api/
+│   │       └── auth/
+│   │           └── [...nextauth].ts # Configuração NextAuth
+│   │
+│   └── styles/
+│       └── globals.css             # Estilos globais
+│
+├── types/                          # Tipos TypeScript
+│   ├── next-auth.d.ts
+│   ├── auth.ts
+│   ├── restaurant.ts
+│   ├── order.ts
+│   ├── menu.ts
+│   ├── customer.ts
+│   ├── inventory.ts
+│   └── analytics.ts
+│
+└── middleware.ts                   # Middleware de autenticação
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## 🔐 Autenticação
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O sistema utiliza NextAuth.js com estratégia de credenciais. As rotas protegidas são:
 
-## Learn More
+- `/dashboard`
+- `/restaurants`
+- `/menu`
+- `/orders`
+- `/customers`
+- `/inventory`
+- `/analytics`
+- `/settings`
 
-To learn more about Next.js, take a look at the following resources:
+## 👥 Roles e Permissões
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+- **SUPER_ADMIN**: Acesso total ao sistema
+- **RESTAURANT_ADMIN**: Gestão completa do restaurante
+- **KITCHEN_STAFF**: Visualizar e atualizar pedidos
+- **ANALYST**: Apenas analytics e relatórios
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 Páginas Implementadas
 
-## Deploy on Vercel
+### ✅ Concluídas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [x] **Login** - Autenticação de usuários
+- [x] **Dashboard** - Visão geral com KPIs e pedidos recentes
+- [x] **Pedidos** - Listagem, filtros e atualização de status
+- [x] **Cardápio** - CRUD completo de itens do menu
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+### 🚧 A Implementar
+
+- [ ] **Restaurantes** - Gestão de restaurantes
+- [ ] **Clientes** - Gestão de clientes
+- [ ] **Estoque** - Controle de inventário
+- [ ] **Analytics** - Relatórios e gráficos
+- [ ] **Configurações** - Configurações do usuário
+
+## 🛠️ Scripts Disponíveis
+
+```bash
+npm run dev      # Inicia o servidor de desenvolvimento
+npm run build    # Gera build de produção
+npm run start    # Inicia o servidor de produção
+npm run lint     # Executa o linter
+```
+
+## 📚 Recursos
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [NextAuth.js Documentation](https://next-auth.js.org)
+- [TanStack Query Documentation](https://tanstack.com/query/latest)
+- [FRONTEND_GUIDE.md](./FRONTEND_GUIDE.md) - Guia completo de desenvolvimento
