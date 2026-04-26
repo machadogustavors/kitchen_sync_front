@@ -1,89 +1,70 @@
-# 🍴 Kitchen Sync - Frontend
+# 🍴 Kitchen Sync — Frontend
 
-Frontend do sistema de gerenciamento de restaurantes Kitchen Sync, desenvolvido com Next.js, TypeScript e TailwindCSS.
+> Restaurant management dashboard built with Next.js 15, NextAuth, React Query, and TailwindCSS.
 
-## 🚀 Tecnologias Utilizadas
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)]()
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)]()
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)]()
+[![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white)]()
 
-- **Next.js 15** (Pages Router)
-- **TypeScript**
-- **NextAuth.js** - Autenticação
-- **React Query (TanStack Query)** - Gerenciamento de estado servidor
-- **React Hook Form + Zod** - Formulários e validação
-- **Axios** - Cliente HTTP
-- **TailwindCSS** - Estilização
-- **Lucide React** - Ícones
-- **Sonner** - Notificações
+---
 
-## 📋 Pré-requisitos
+## Overview
 
-- Node.js 18+ ou 20+
-- Backend Kitchen Sync rodando em `http://localhost:3000`
+Frontend for the Kitchen Sync restaurant management platform. Provides a dashboard for managing menus, orders, customers, inventory, and analytics — integrated with the Kitchen Sync API backend via NextAuth session management.
 
-## 🔧 Instalação
+---
 
-1. Clone o repositório
-2. Instale as dependências:
+## Tech Stack
 
-```bash
-npm install
-```
+| Tool | Purpose |
+|---|---|
+| Next.js 15 (Pages Router) | Framework |
+| TypeScript | Type safety |
+| NextAuth.js | Authentication & session management |
+| TanStack React Query | Server state management |
+| React Hook Form + Zod | Forms and validation |
+| Axios | HTTP client |
+| TailwindCSS | Styling |
+| Lucide React | Icons |
+| Sonner | Toast notifications |
 
-3. Configure as variáveis de ambiente:
+---
 
-Edite o arquivo `.env.local` e configure:
-- `NEXT_PUBLIC_API_URL`: URL do backend (padrão: `http://localhost:3000`)
-- `NEXTAUTH_URL`: URL do frontend (padrão: `http://localhost:3001`)
-- `NEXTAUTH_SECRET`: Chave secreta para NextAuth (gere com `openssl rand -base64 32`)
-
-## 🏃‍♂️ Executando o Projeto
-
-```bash
-npm run dev
-```
-
-O projeto estará disponível em: `http://localhost:3001`
-
-## 📁 Estrutura do Projeto
+## Project Structure
 
 ```
 kitchen_sync_front/
-├── components/
-│   ├── layouts/
-│   │   └── DashboardLayout.tsx    # Layout principal com sidebar
-│   └── providers.tsx               # Providers (Session, Query, Toast)
-│
 ├── lib/
-│   ├── api/                        # Cliente API e endpoints
-│   │   ├── client.ts               # Configuração Axios
-│   │   ├── auth.ts                 # Endpoints de autenticação
-│   │   ├── restaurants.ts          # Endpoints de restaurantes
-│   │   ├── orders.ts               # Endpoints de pedidos
-│   │   ├── menu.ts                 # Endpoints de cardápio
-│   │   ├── customers.ts            # Endpoints de clientes
-│   │   ├── inventory.ts            # Endpoints de estoque
-│   │   └── analytics.ts            # Endpoints de analytics
-│   │
+│   ├── api/                        # API client and endpoints
+│   │   ├── client.ts               # Axios config
+│   │   ├── auth.ts
+│   │   ├── restaurants.ts
+│   │   ├── orders.ts
+│   │   ├── menu.ts
+│   │   ├── customers.ts
+│   │   ├── inventory.ts
+│   │   └── analytics.ts
 │   └── auth/
-│       └── can.ts                  # Hooks de permissões
+│       └── can.ts                  # Permission hooks
 │
 ├── src/
 │   ├── pages/
-│   │   ├── _app.tsx                # App principal
-│   │   ├── login.tsx               # Login
-│   │   ├── dashboard.tsx           # Dashboard principal
+│   │   ├── _app.tsx
+│   │   ├── login.tsx
+│   │   ├── dashboard.tsx
 │   │   ├── menu/
-│   │   │   └── index.tsx           # Gestão de cardápio
 │   │   ├── orders/
-│   │   │   └── index.tsx           # Gestão de pedidos
-│   │   └── api/
-│   │       └── auth/
-│   │           └── [...nextauth].ts # Configuração NextAuth
-│   │
+│   │   └── api/auth/[...nextauth].ts
 │   └── styles/
-│       └── globals.css             # Estilos globais
+│       └── globals.css
 │
-├── types/                          # Tipos TypeScript
-│   ├── next-auth.d.ts
+├── components/
+│   ├── layouts/
+│   │   └── DashboardLayout.tsx
+│   └── providers.tsx
+│
+├── types/                          # Global TypeScript types
 │   ├── auth.ts
 │   ├── restaurant.ts
 │   ├── order.ts
@@ -92,12 +73,14 @@ kitchen_sync_front/
 │   ├── inventory.ts
 │   └── analytics.ts
 │
-└── middleware.ts                   # Middleware de autenticação
+└── middleware.ts                   # Auth middleware for protected routes
 ```
 
-## 🔐 Autenticação
+---
 
-O sistema utiliza NextAuth.js com estratégia de credenciais. As rotas protegidas são:
+## Authentication & Roles
+
+Protected routes are guarded via NextAuth middleware:
 
 - `/dashboard`
 - `/restaurants`
@@ -108,42 +91,33 @@ O sistema utiliza NextAuth.js com estratégia de credenciais. As rotas protegida
 - `/analytics`
 - `/settings`
 
-## 👥 Roles e Permissões
+### Available roles
 
-- **SUPER_ADMIN**: Acesso total ao sistema
-- **RESTAURANT_ADMIN**: Gestão completa do restaurante
-- **KITCHEN_STAFF**: Visualizar e atualizar pedidos
-- **ANALYST**: Apenas analytics e relatórios
+| Role | Access level |
+|---|---|
+| `SUPER_ADMIN` | Full system access |
+| `RESTAURANT_ADMIN` | Full restaurant management |
+| `KITCHEN_STAFF` | View and update orders only |
+| `ANALYST` | Analytics and reports only |
 
-## 📄 Páginas Implementadas
+---
 
-### ✅ Concluídas
+## Implemented Pages
 
-- [x] **Login** - Autenticação de usuários
-- [x] **Dashboard** - Visão geral com KPIs e pedidos recentes
-- [x] **Pedidos** - Listagem, filtros e atualização de status
-- [x] **Cardápio** - CRUD completo de itens do menu
+| Page | Status |
+|---|---|
+| Login | ✅ Done |
+| Dashboard (KPIs + recent orders) | ✅ Done |
+| Orders (list, filters, status update) | ✅ Done |
+| Menu (full CRUD) | ✅ Done |
+| Restaurants | 🚧 In progress |
+| Customers | 🚧 In progress |
+| Inventory | 🚧 In progress |
+| Analytics | 🚧 In progress |
+| Settings | 🚧 In progress |
 
-### 🚧 A Implementar
+---
 
-- [ ] **Restaurantes** - Gestão de restaurantes
-- [ ] **Clientes** - Gestão de clientes
-- [ ] **Estoque** - Controle de inventário
-- [ ] **Analytics** - Relatórios e gráficos
-- [ ] **Configurações** - Configurações do usuário
+## Author
 
-## 🛠️ Scripts Disponíveis
-
-```bash
-npm run dev      # Inicia o servidor de desenvolvimento
-npm run build    # Gera build de produção
-npm run start    # Inicia o servidor de produção
-npm run lint     # Executa o linter
-```
-
-## 📚 Recursos
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [NextAuth.js Documentation](https://next-auth.js.org)
-- [TanStack Query Documentation](https://tanstack.com/query/latest)
-- [FRONTEND_GUIDE.md](./FRONTEND_GUIDE.md) - Guia completo de desenvolvimento
+**Gustavo Machado** — [LinkedIn](https://www.linkedin.com/in/gustavo-machado-416326215/) · [GitHub](https://github.com/machadogustavors)
